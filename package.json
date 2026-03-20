@@ -19,6 +19,13 @@
       "title": "Check Website Stats",
       "description": "Retrieve page view stats for your website",
       "mode": "view"
+    },
+    {
+      "name": "menu-bar-stats",
+      "title": "Menu Bar Website Stats",
+      "description": "Show total page views in the menu bar",
+      "mode": "menu-bar",
+      "interval": "1h"
     }
   ],
   "preferences": [
@@ -37,6 +44,20 @@
       "title": "Site URL",
       "description": "Your GoatCounter site URL.",
       "placeholder": "https://example.goatcounter.com"
+    },
+    {
+      "name": "menuBarPeriod",
+      "type": "dropdown",
+      "required": false,
+      "title": "Menu Bar Period",
+      "description": "The timeframe to show in the menu bar.",
+      "default": "today",
+      "data": [
+        { "title": "Today", "value": "today" },
+        { "title": "Last 24 Hours", "value": "24h" },
+        { "title": "Last 7 Days", "value": "7d" },
+        { "title": "Last 30 Days", "value": "30d" }
+      ]
     }
   ],
   "dependencies": {
