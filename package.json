@@ -3,7 +3,7 @@
   "name": "goatcounter",
   "title": "GoatCounter",
   "description": "Access stats for your websites",
-  "icon": "extension-icon.png",
+  "icon": "extension_icon.png",
   "author": "dnnsmnstrr",
   "platforms": [
     "macOS",
@@ -61,16 +61,16 @@
     }
   ],
   "dependencies": {
-    "@raycast/api": "^1.104.8",
-    "@raycast/utils": "^1.17.0"
+    "@raycast/api": "^1.104.13",
+    "@raycast/utils": "^1.19.1"
   },
   "devDependencies": {
-    "@raycast/eslint-config": "^2.0.4",
+    "@raycast/eslint-config": "^2.1.1",
     "@types/node": "22.13.10",
     "@types/react": "19.0.10",
-    "eslint": "^9.22.0",
-    "prettier": "^3.5.3",
-    "typescript": "^5.8.2"
+    "eslint": "^9.39.4",
+    "prettier": "^3.8.3",
+    "typescript": "^5.9.3"
   },
   "scripts": {
     "build": "ray build",

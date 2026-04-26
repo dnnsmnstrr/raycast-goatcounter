@@ -1,6 +1,6 @@
 # GoatCounter
 
-Access stats for your websites
+Access tracking statistics for your website.
 
 ## Setup
 
