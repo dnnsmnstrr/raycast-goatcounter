@@ -25,7 +25,7 @@
       "title": "Menu Bar Website Stats",
       "description": "Show total page views in the menu bar",
       "mode": "menu-bar",
-      "interval": "1h"
+      "interval": "30m"
     }
   ],
   "preferences": [
