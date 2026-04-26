@@ -7,6 +7,14 @@ interface Preferences {
   siteUrl: string;
 }
 
+interface SiteResponse {
+  sites: Array<{
+    id: number;
+    code: string;
+    link_domain: string;
+  }>;
+}
+
 interface Hit {
   path: string;
   path_id: string;
@@ -72,6 +80,16 @@ export default function Command() {
     return query ? `${siteUrl}/api/v0/stats/hits?${query}` : `${siteUrl}/api/v0/stats/hits`;
   }, [siteUrl, period]);
 
+  const sitesUrl = useMemo(() => `${siteUrl}/api/v0/sites`, [siteUrl]);
+
+  const { data: siteData } = useFetch<SiteResponse>(sitesUrl, {
+    headers: {
+      Authorization: `Bearer ${preferences.apiToken}`,
+    },
+  });
+
+  const linkDomain = siteData?.sites?.[0]?.link_domain;
+
   const { data, isLoading } = useFetch<StatsResponse>(url, {
     headers: {
       Authorization: `Bearer ${preferences.apiToken}`,
@@ -85,7 +103,6 @@ export default function Command() {
     },
   });
 
-  console.log(data)
   return (
     <List
       isLoading={isLoading}
@@ -135,7 +152,7 @@ export default function Command() {
                 <ActionPanel>
                   <Action.OpenInBrowser title="Open in Dashboard" url={`${siteUrl}?showrefs=${hit.path_id}&period-start=${startParam}&period-end=${new Date().toISOString().split('T')[0]}`} />
                   <Action.CopyToClipboard title="Copy Path" content={hit.path} />
-                  <Action.OpenInBrowser title="Open Page" url={`${siteUrl}${hit.path}`} />
+                  <Action.OpenInBrowser title="Open Page" url={`https://${linkDomain}${hit.path}`} />
                 </ActionPanel>
               }
             />
