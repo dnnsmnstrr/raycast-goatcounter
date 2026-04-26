@@ -9,6 +9,7 @@ interface Preferences {
 
 interface Hit {
   path: string;
+  path_id: string;
   title: string;
   event: boolean;
   count: number;
@@ -32,6 +33,22 @@ export default function Command() {
   const preferences = getPreferenceValues<Preferences>();
   const siteUrl = useMemo(() => preferences.siteUrl.replace(/\/$/, ""), [preferences.siteUrl]);
   const [period, setPeriod] = useState("30d");
+
+  function getStart(period: string) {
+    const start = new Date();
+    if (period === "today") {
+      start.setHours(0, 0, 0, 0);
+    } else if (period === "24h") {
+      start.setHours(start.getHours() - 24);
+    } else if (period === "7d") {
+      start.setDate(start.getDate() - 7);
+    } else if (period === "30d") {
+      start.setDate(start.getDate() - 30);
+    }
+    return encodeURIComponent(start.toISOString().split('T')[0]);
+  }
+
+  const startParam = useMemo(() => getStart(period), [period])
 
   const url = useMemo(() => {
     let query = "";
@@ -68,6 +85,7 @@ export default function Command() {
     },
   });
 
+  console.log(data)
   return (
     <List
       isLoading={isLoading}
@@ -115,7 +133,7 @@ export default function Command() {
               accessories={accessories}
               actions={
                 <ActionPanel>
-                  <Action.OpenInBrowser title="Open Dashboard" url={siteUrl} />
+                  <Action.OpenInBrowser title="Open in Dashboard" url={`${siteUrl}?showrefs=${hit.path_id}&period-start=${startParam}&period-end=${new Date().toISOString().split('T')[0]}`} />
                   <Action.CopyToClipboard title="Copy Path" content={hit.path} />
                   <Action.OpenInBrowser title="Open Page" url={`${siteUrl}${hit.path}`} />
                 </ActionPanel>
